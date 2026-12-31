@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bestie Forever ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: #f5d77a;
+    font-family: Georgia, serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(#f5d77a 1px, transparent 1px),
+    radial-gradient(#ff8fc8 1px, transparent 1px);
+    background-size: 50px 50px, 85px 85px;
+    animation: sparkle 6s linear infinite;
+    opacity: .5;
+}
+
+@keyframes sparkle {
+    from { background-position: 0 0, 20px 20px; }
+    to { background-position: 100px 150px, 150px 100px; }
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.screen.active {
+    display: flex;
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: #f5d77a;
+    text-shadow: 0 0 18px #d6ad48;
+    margin-bottom: 22px;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #fff0d0;
+    max-width: 650px;
+    margin-bottom: 22px;
+}
+
+button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #f5d77a, #b8860b);
+    color: #090909;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow: 0 0 18px #d6ad48;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.gift {
+    font-size: 100px;
+    margin: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+.card {
+    border: 1px solid #d6ad48;
+    border-radius: 22px;
+    padding: 30px 20px;
+    max-width: 650px;
+    width: 100%;
+    background: rgba(255, 215, 100, .07);
+    box-shadow: 0 0 25px rgba(218, 165, 32, .2);
+}
+
+#messageText {
+    font-size: 1.35rem;
+}
+
+.pink {
+    color: #ff9bc9;
+    text-shadow: 0 0 12px #ff69b4;
+}
+
+.footer {
+    color: #d6ad48;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="screen1">
+    <h1>Heyyy My Bestie! 💗</h1>
+
+    <p>
+        Kuch log life mein aate hain aur use beautiful bana dete hain...
+        <br>
+        Aur aap hi ho vo special logon mein se ek hain!
+        <br><br>
+        Aapke liye ek chhota sa New Year Surprise hai.
+    </p>
+
+    <button onclick="showScreen(2)">
+        Open My Surprise 💌
+    </button>
+
+    <div class="footer">Made with lots of friendship love ❤️</div>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="screen2">
+    <h1>Something Special For You 💝</h1>
+
+    <div class="gift">🎁</div>
+
+    <p>
+        Is chhote se gift mein chhupe hain kuch dil se likhe hue words...
+        <br>
+        Sirf meri pyari Bestie ke liye!
+    </p>
+
+    <button onclick="showScreen(3)">
+        Open The Gift ✨
+    </button>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="screen3">
+    <h1>Dear Bestie ❤️</h1>
+
+    <p>
+        Aap sirf mere friend nahi,
+        balki meri smile ki wajah aur meri bahut saari memories ka special part hain.
+        <br><br>
+        Aapke saath spend kiya har moment mere liye special hai.
+        <br><br>
+        Thank you for being YOU! 🥹
+    </p>
+
+    <button onclick="startMessages()">
+        Kuch aur suniye... 💗
+    </button>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="screen4">
+    <h1>Little Messages For You 💌</h1>
+
+    <div class="card">
+        <p id="messageText"></p>
+        <p class="pink" id="messageNumber"></p>
+    </div>
+
+    <button id="nextButton" onclick="nextMessage()">
+        Next Message ➜
+    </button>
+</section>
+
+<!-- SCREEN 5 -->
+<section class="screen" id="screen5">
+    <h1>Happy New Year 2027! 🎆</h1>
+
+    <div class="gift">💗🎉💗</div>
+
+    <p>
+        New Year mein aapki life happiness se bhar jaaye.
+        <br><br>
+        Aapke saare dreams complete hon, har din beautiful ho
+        aur aapke face ki smile kabhi kam na ho.
+        <br><br>
+        Chahe life mein kitne bhi changes aayein,
+        hamari friendship ki beautiful memories hamesha saath rahengi.
+        <br><br>
+        <span class="pink">
+        Love you Meri Jaan💗, mere special bestie! ❤️
+        </span>
+        <br><br>
+        Hamesha khush rahiye! 🥹
+    </p>
+
+    <button onclick="showScreen(1)">
+        Replay My Surprise ↻
+    </button>
+</section>
+
+<script>
+
+const messages = [
+
+"Aap meri life ke un special logon mein se hain, jinke hone se har din thoda aur beautiful lagta hai. ❤️",
+
+"Aapke saath ki chhoti-chhoti baatein aur bina wajah wali hasi meri favourite memories hain. 😂",
+
+"Kabhi nok-jhok, kabhi hasi, kabhi masti... hamari friendship ka har moment bahut special hai. 💗",
+
+"Jab bhi aapko meri zarurat ho, yaad rakhiyega ki ek friend hamesha aapki happiness ki dua karta hai. 🥹",
+
+"Aap jaise hain, waise hi amazing hain. Apni cute si smile aur masti kabhi mat khona. ✨",
+
+"God kare aapki har wish poori ho, har problem easy ho aur aapki life hamesha happiness se bhari rahe. 🌸",
+
+"Thank you meri life mein itni saari happiness aur beautiful memories add karne ke liye. Love you more than me , my bestie! ❤️"
+
+];
+
+let currentMessage = 0;
+
+function showScreen(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+}
+
+function startMessages() {
+    currentMessage = 0;
+    showScreen(4);
+    displayMessage();
+}
+
+function displayMessage() {
+    document.getElementById("messageText").textContent =
+        messages[currentMessage];
+
+    document.getElementById("messageNumber").textContent =
+        "Message " + (currentMessage + 1) + " / " + messages.length;
+
+    document.getElementById("nextButton").textContent =
+        currentMessage === messages.length - 1
+        ? "Final Surprise 🎆"
+        : "Next Message ➜";
+}
+
+function nextMessage() {
+    if (currentMessage < messages.length - 1) {
+        currentMessage++;
+        displayMessage();
+    } else {
+        showScreen(5);
+    }
+}
+
+</script>
+
+</body>
+</html>
